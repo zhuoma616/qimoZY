@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>互动与关于 · 节序千年</title>
+  <meta name="description" content="分享你家的年味，聆听节日的声音，观看作品演示，了解本站制作信息。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+
+  <!-- 无障碍跳转链接 -->
+  <a href="#main" class="skip-link">跳到正文</a>
+
+  <!-- 页头（与首页同构，当前页高亮） -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <h1 class="site-title">节序千年</h1>
+        <span class="site-subtitle">中国人的时间之美</span>
+      </div>
+
+      <button type="button" class="menu-toggle" aria-label="打开导航" aria-controls="main-nav" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <ul class="nav-list">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="festivals.html">节日与习俗</a></li>
+          <li><a href="solar-terms.html">四时节气</a></li>
+          <li><a href="legends.html">典故传说</a></li>
+          <li><a href="workshop.html" class="active" aria-current="page">互动与关于</a></li>
+        </ul>
+      </nav>
+
+      <div class="audio-control">
+        <audio id="bg-audio" src="audio/钢琴轻音乐-舒缓清新-心中暖阳_爱给网_aigei_com.mp3" loop preload="none"></audio>
+        <button type="button" id="audio-toggle" class="audio-btn" aria-label="播放背景音乐" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path id="audio-icon-path"
+              d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 页面标题区 -->
+    <section class="page-title-section">
+      <div class="container">
+        <h2 class="page-title">互动与关于</h2>
+        <p class="page-intro">在这里，写下你的节日记忆，聆听来自传统的声音，并了解本站的幕后故事。</p>
+      </div>
+    </section>
+
+    <!-- 一、「写下你家的年味」表单 -->
+    <section class="section-form">
+      <div class="container">
+        <h2 class="section-title">写下你家的年味</h2>
+
+        <div class="form-container">
+          <!-- 表单本体 -->
+          <form id="memory-form" class="memory-form" action="https://formsubmit.co/grzm2004@foxmail.com" method="POST"
+            novalidate>
+            <input type="hidden" name="_subject" value="节序千年 - 写下你家的年味表单提交">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <div class="form-grid">
+              <!-- 姓名 -->
+              <div class="form-group">
+                <label for="username">姓名 <span class="required">*</span></label>
+                <input type="text" id="username" name="username" placeholder="请输入您的姓名（2字以上）" required>
+                <span class="error-msg" id="error-username"></span>
+              </div>
+
+              <!-- 邮箱 -->
+              <div class="form-group">
+                <label for="email">邮箱 <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                <span class="error-msg" id="error-email"></span>
+              </div>
+
+              <!-- 手机号 -->
+              <div class="form-group">
+                <label for="phone">手机号 <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="11位手机号码" required>
+                <span class="error-msg" id="error-phone"></span>
+              </div>
+
+              <!-- 最喜爱的节日 -->
+              <div class="form-group">
+                <label for="favorite-festival">最喜爱的节日</label>
+                <select id="favorite-festival" name="favorite-festival">
+                  <option value="">请选择</option>
+                  <option value="spring-festival">春节</option>
+                  <option value="lantern">元宵节</option>
+                  <option value="qingming">清明节</option>
+                  <option value="dragon-boat">端午节</option>
+                  <option value="qixi">七夕节</option>
+                  <option value="mid-autumn">中秋节</option>
+                  <option value="double-ninth">重阳节</option>
+                  <option value="winter-solstice">冬至节</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 参与过的习俗 (跨列) -->
+            <div class="form-group full-width">
+              <fieldset>
+                <legend>参与过的习俗（多选，至少一项） <span class="required">*</span></legend>
+                <div class="checkbox-group">
+                  <label><input type="checkbox" name="customs" value="chunlian"> 贴春联</label>
+                  <label><input type="checkbox" name="customs" value="zongzi"> 包粽子</label>
+                  <label><input type="checkbox" name="customs" value="mooncake"> 吃月饼</label>
+                  <label><input type="checkbox" name="customs" value="lantern"> 赏花灯</label>
+                  <label><input type="checkbox" name="customs" value="dumpling"> 包饺子</label>
+                </div>
+              </fieldset>
+              <span class="error-msg" id="error-customs"></span>
+            </div>
+
+            <!-- 是否愿意分享照片 (跨列) -->
+            <div class="form-group full-width">
+              <fieldset>
+                <legend>是否愿意分享照片</legend>
+                <div class="radio-group">
+                  <label><input type="radio" name="share-photo" value="yes" checked> 愿意</label>
+                  <label><input type="radio" name="share-photo" value="no"> 不愿意</label>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- 留言 (跨列) -->
+            <div class="form-group full-width">
+              <label for="message">留言与记忆</label>
+              <textarea id="message" name="message" rows="4" placeholder="分享一下你记忆中最深刻的节日瞬间..."></textarea>
+            </div>
+
+            <!-- 按钮组 -->
+            <div class="form-actions full-width">
+              <button type="submit" class="btn btn-primary">提交分享</button>
+              <button type="reset" class="btn btn-outline" id="reset-btn">重置表单</button>
+            </div>
+          </form>
+
+          <!-- 成功提示与预览区（默认隐藏） -->
+          <div id="form-success" class="form-success" hidden>
+            <h3>感谢您的分享！</h3>
+            <p>以下是您提交的信息预览：</p>
+            <div id="form-preview" class="form-preview"></div>
+            <button type="button" class="btn btn-outline" id="back-to-form-btn">继续填写</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、节日影像（视频展示） -->
+    <section class="section-festival-video">
+      <div class="container">
+        <h2 class="section-title">节日影像</h2>
+        <p class="section-subtitle">爆竹声中辞旧岁，灯火阑珊映团圆</p>
+
+        <div class="festival-video-card">
+          <!-- 顶部节日横幅装饰 -->
+          <div class="video-festival-head">
+            <span class="video-seal">岁</span>
+            <div class="video-head-text">
+              <h3>中国传统节日 · 年味纪实</h3>
+              <p>红灯笼、剪纸窗花与除夕烟火，记录中国人记忆里的节日温度。</p>
+            </div>
+          </div>
+
+          <!-- 视频容器 -->
+          <div class="video-frame">
+            <video controls preload="metadata" playsinline poster="images/jr1.webp" class="festival-video-player">
+              <source src="video/newyear.mp4" type="video/mp4">
+              您的浏览器不支持视频播放，请下载
+              <a href="video/festival.mp4">视频文件</a> 观看。
+            </video>
+          </div>
+
+          <!-- 视频说明 -->
+          <div class="video-meta-grid">
+            <div class="video-meta-item">
+              <span class="meta-label">视频主题</span>
+              <strong>烟花与烟火 · 过年的气息</strong>
+            </div>
+            <div class="video-meta-item">
+              <span class="meta-label">画面内容</span>
+              <strong>灯笼、春联、团圆饭与民俗活动</strong>
+            </div>
+            <div class="video-meta-item">
+              <span class="meta-label">播放说明</span>
+              <strong>本视频不会自动播放，需手动点击播放</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三、作品演示（视频） -->
+    <section class="section-video" id="video">
+      <div class="container">
+        <h2 class="section-title">作品演示</h2>
+        <p class="section-subtitle">《节序千年》网站功能演示与设计思路讲解</p>
+
+        <div class="demo-video-card">
+          <!-- 顶部说明条 -->
+          <div class="demo-video-head">
+            <span class="demo-seal" aria-hidden="true">演</span>
+            <div class="demo-head-text">
+              <h3>课程考核演示视频</h3>
+              <p>包含首页滚动首屏、四时流转、节日习俗、典故搜索、表单校验与页脚展示。</p>
+            </div>
+          </div>
+
+          <!-- 16:9 视频画框 -->
+          <div class="video-wrapper">
+            <video controls preload="metadata" playsinline poster="images/网站设计演示视频规划.png" class="demo-video">
+              <source src="video/demo.mp4" type="video/mp4">
+              您的浏览器不支持视频播放，请下载
+              <a href="video/demo.mp4">视频文件</a> 观看。
+            </video>
+          </div>
+
+          <!-- 视频信息 -->
+          <div class="video-info-grid">
+            <div class="video-info-item">
+              <span class="meta-label">视频时长</span>
+              <strong>约 2 分 59 秒（3 分钟以内）</strong>
+            </div>
+            <div class="video-info-item">
+              <span class="meta-label">讲解内容</span>
+              <strong>设计思路、五页结构、原生 JS 交互与响应式实现</strong>
+            </div>
+            <div class="video-info-item">
+              <span class="meta-label">播放说明</span>
+              <strong>原生 HTML5 video 控件，不自动播放，点击即可观看</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 四、制作说明 -->
+    <section class="section-about">
+      <div class="container">
+        <h2 class="section-title">制作说明</h2>
+
+        <!-- 人员卡 -->
+        <div class="author-card">
+          <div class="author-avatar">
+            <!-- 用简单的占位符或 CSS 绘制头像 -->
+            <span>作者<br>头像</span>
+          </div>
+          <div class="author-info">
+            <h3>项目主创</h3>
+            <ul>
+              <li><strong>姓名：</strong>呷绒卓玛</li>
+              <li><strong>班级：</strong>计算机科学与技术18班</li>
+              <li><strong>专业：</strong>计算机科学与技术</li>
+              <li><strong>分工说明：</strong>借助AI完成全站 UI 设计、HTML 结构搭建、CSS 样式编写及原生 JavaScript 交互开发。</li>
+            </ul>
+          </div>
+        </div>
+        <!-- 技术与资料列表 -->
+        <div class="tech-references">
+          <div class="tech-list">
+            <h3>使用的技术</h3>
+            <ol>
+              <li><strong>响应式布局：</strong>结合 Flex 弹性盒与 Grid 网格布局，实现首屏分栏、卡片墙等多端自适应排版，并配有移动端断点（768px/480px）。</li>
+              <li><strong>高级视觉与伪元素：</strong>利用 CSS 变量统一色彩；使用 `backdrop-filter` 实现磨砂玻璃质感；通过伪元素（`::before`/`::after`）与
+                `clip-path`
+                纯代码绘制了斑驳的朱砂印章与回形纹装饰。</li>
+              <li><strong>动效与交互反馈：</strong>利用 `@keyframes` 实现文字淡入与印章旋入；全站卡片、按钮、图片均配置了 `transition` 与 `Hover` 悬浮微交互动画。
+              </li>
+              <li><strong>原生 JS 交互群：</strong>实现了移动端导航抽屉、页内平滑滚动、表单正则校验、图片灯箱（含防滚动锁定）以及回到顶部等原生交互功能。</li>
+              <li><strong>动态内容渲染：</strong>使用 `IntersectionObserver`
+                实现视口滚动淡入；编写原生定时器（`setInterval`）实现了“首屏三图轮播”与“典籍诗词变色轮播”，并支持鼠标悬停暂停。</li>
+            </ol>
+          </div>
+
+          <div class="reference-list">
+            <h3>参考资料</h3>
+            <ol>
+              <li><strong>民俗文献：</strong>参考《荆楚岁时记》等古籍，以及中国民俗学网关于传统八节气的公开科普文献。</li>
+              <li><strong>诗词出处：</strong>引用自《全宋诗》、《全唐诗》等通行版本，保留了原诗的平仄与意境。</li>
+              <li><strong>视觉素材：</strong>部分节日配图来源于网络开放素材库（基于 CC0 协议），其余背景与图标为作者自行设计排版或通过 AI 辅助生成。</li>
+              <li><strong>多媒体素材：</strong>音频古琴曲来源于公共版权音乐库（Public Domain），无版权限制；演示视频为作者本人录屏。</li>
+            </ol>
+          </div>
+        </div>
+
+
+
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚（与首页完全一致） -->
+  <!-- 页脚 footer（满足考核要求版） -->
+  <footer class="site-footer">
+    <div class="container footer-flex">
+
+      <!-- 左列：版权与制作信息 -->
+      <div class="footer-col">
+        <h3>节序千年</h3>
+        <p class="copyright">© 2026 节序千年 · 弘扬中国传统文化</p>
+        <div class="credits">
+          <p>制作人员：呷绒卓玛</p>
+          <p>班级：计算机科学与技术18班</p>
+          <p>专业：计算机科学与技术</p>
+
+          <p>指导教师：朱莉萍</p>
+        </div>
+      </div>
+
+      <!-- 中列：站内导航 -->
+      <div class="footer-col">
+        <h3>快速导航</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="festivals.html">节日与习俗</a></li>
+          <li><a href="solar-terms.html">四时节气</a></li>
+          <li><a href="legends.html">典故传说</a></li>
+          <li><a href="workshop.html">互动与关于</a></li>
+        </ul>
+      </div>
+
+      <!-- 右列：联系方式 -->
+      <div class="footer-col">
+        <h3>联系方式</h3>
+        <p><a href="mailto:student@example.edu.cn" class="footer-contact">student@example.edu.cn</a></p>
+        <p><a href="tel:+8613800000000" class="footer-contact">+86 188******29</a></p>
+        <p class="footer-address">地址：四川省成都市市金堂县成都文理学院</p>
+      </div>
+
+    </div>
+
+    <!-- 底部区域：回到顶部 -->
+    <div class="footer-bottom">
+      <a href="#top" class="back-to-top">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z" />
+        </svg>
+        回到顶部
+      </a>
+    </div>
+  </footer>
+  <!-- 引入全站脚本 -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>典故传说 · 节序千年</title>
+    <meta name="description" content="中国传统节日典故与门神传说科普，探寻神祇与人间的千年回响。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+
+    <!-- 无障碍跳转链接 -->
+    <a href="#main" class="skip-link">跳到正文</a>
+
+    <!-- 页头（四页统一，当前页高亮） -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo-area">
+                <h1 class="site-title">节序千年</h1>
+                <span class="site-subtitle">中国人的时间之美</span>
+            </div>
+
+            <button type="button" class="menu-toggle" aria-label="打开导航" aria-controls="main-nav" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="主导航">
+                <ul class="nav-list">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="festivals.html">节日与习俗</a></li>
+                    <li><a href="solar-terms.html">四时节气</a></li>
+                    <li><a href="legends.html" class="active" aria-current="page">典故传说</a></li>
+                    <li><a href="workshop.html">互动与关于</a></li>
+                </ul>
+            </nav>
+
+            <div class="audio-control">
+                <audio id="bg-audio" src="audio/钢琴轻音乐-舒缓清新-心中暖阳_爱给网_aigei_com.mp3" loop preload="none"></audio>
+                <button type="button" id="audio-toggle" class="audio-btn" aria-label="播放背景音乐" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                        <path id="audio-icon-path"
+                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- 顶部横幅：深朱砂古建意境 -->
+        <section class="legends-banner">
+            <div class="banner-overlay"></div>
+            <div class="container banner-content">
+                <p class="banner-kicker">岁 时 典 故 · 千 年 传 说</p>
+                <h2 class="banner-title">典故传说</h2>
+                <p class="banner-desc">灯火阑珊处，神祇护人间；一纸传说里，藏着中国人最朴素的祈愿。</p>
+            </div>
+        </section>
+
+        <!-- 一、岁时典故速览（参考图1：搜索 + 卡片列表） -->
+        <section class="legends-list-section">
+            <div class="container">
+                <div class="legend-list-header">
+                    <h2 class="section-title">岁时典故速览</h2>
+                    <div class="legend-search-wrap">
+                        <!-- 左侧可点击放大镜按钮（不用 emoji，用 CSS 画） -->
+                        <button type="button" id="legend-search-icon-btn" class="search-icon-btn" aria-label="点击搜索">
+                            <span class="search-icon" aria-hidden="true"></span>
+                        </button>
+
+                        <!-- 输入框 -->
+                        <input type="text" id="legend-search" class="legend-search-input"
+                            placeholder="搜索节日名称、传说、诗人、诗题..." aria-label="搜索典故">
+
+                        <!-- 清空按钮（有内容时显示） -->
+                        <button type="button" id="legend-search-clear" class="search-clear-btn" aria-label="清空搜索"
+                            hidden>×</button>
+
+                        <!-- 右侧搜索按钮 -->
+                        <button type="button" id="legend-search-submit" class="search-submit-btn">搜索</button>
+                    </div>
+
+                </div>
+                <div id="legend-empty" class="empty-state" hidden>
+                    <p>未找到相关典故，请换个关键词试试。</p>
+                    <button type="button" id="legend-reset-btn" class="btn btn-outline"
+                        style="margin-top: 1rem;">显示全部典故</button>
+                </div>
+
+                <div class="legend-cards" id="legend-cards">
+                    <!-- 卡片 1：春节 -->
+                    <article class="legend-card" data-keywords="春节 年兽 爆竹 元日 王安石 除夕">
+                        <div class="legend-thumb">
+                            <img src="images/chun.jpg" alt="春节典故配图">
+                            <span class="thumb-badge">春节</span>
+                        </div>
+                        <div class="legend-body">
+                            <div class="legend-body-top">
+                                <h3>春节 · 年兽与爆竹</h3>
+                                <span class="legend-date-tag">农历正月初一</span>
+                            </div>
+                            <p class="legend-excerpt">相传远古有凶兽名“年”，每逢岁末出没伤人。后人们发现其惧怕红色、火光与巨响，遂以贴红纸、燃爆竹驱之，演变为除旧迎新的年俗。</p>
+                            <div class="legend-poem-bar">
+                                <span class="poem-title-tag">《元日》</span>
+                                <span class="poem-line-mini">爆竹声中一岁除，春风送暖入屠苏。</span>
+                                <span class="poem-author-mini">宋·王安石</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 卡片 2：元宵 -->
+                    <article class="legend-card" data-keywords="元宵 上元 东方朔 花灯 青玉案 辛弃疾">
+                        <div class="legend-thumb">
+                            <img src="images/yuanxiao.webp" alt="元宵典故配图">
+                            <span class="thumb-badge">元宵</span>
+                        </div>
+                        <div class="legend-body">
+                            <div class="legend-body-top">
+                                <h3>元宵 · 东方朔与元宵姑娘</h3>
+                                <span class="legend-date-tag">农历正月十五</span>
+                            </div>
+                            <p class="legend-excerpt">相传汉武帝时，宫女元宵思念家人。智者东方朔巧设“火神正月十五火烧长安”之计，劝帝大张灯火、全城观灯，元宵得以与家人团聚。</p>
+                            <div class="legend-poem-bar">
+                                <span class="poem-title-tag">《青玉案·元夕》</span>
+                                <span class="poem-line-mini">众里寻他千百度，蓦然回首，那人却在，灯火阑珊处。</span>
+                                <span class="poem-author-mini">宋·辛弃疾</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 卡片 3：清明 -->
+                    <article class="legend-card" data-keywords="清明 寒食 介子推 晋文公 杜牧">
+                        <div class="legend-thumb">
+                            <img src="images/qm.webp" alt="清明典故配图">
+                            <span class="thumb-badge">清明</span>
+                        </div>
+                        <div class="legend-body">
+                            <div class="legend-body-top">
+                                <h3>清明 · 介子推与寒食禁火</h3>
+                                <span class="legend-date-tag">公历4月4日-6日</span>
+                            </div>
+                            <p class="legend-excerpt">春秋时介子推割股奉君，后隐居绵山不言禄。晋文公放火寻人不成，悔恨不已，下令其忌日禁火冷食，后与清明节气融合，形成扫墓祭祖之俗。
+                            </p>
+                            <div class="legend-poem-bar">
+                                <span class="poem-title-tag">《清明》</span>
+                                <span class="poem-line-mini">清明时节雨纷纷，路上行人欲断魂。</span>
+                                <span class="poem-author-mini">唐·杜牧</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 卡片 4：端午 -->
+                    <article class="legend-card" data-keywords="端午 屈原 汨罗江 粽子 龙舟">
+                        <div class="legend-thumb">
+                            <img src="images/duanwu.jpg" alt="端午典故配图">
+                            <span class="thumb-badge">端午</span>
+                        </div>
+                        <div class="legend-body">
+                            <div class="legend-body-top">
+                                <h3>端午 · 屈原与汨罗忠魂</h3>
+                                <span class="legend-date-tag">农历五月初五</span>
+                            </div>
+                            <p class="legend-excerpt">相传战国楚臣屈原忧国投汨罗江。百姓划舟抢救，投粽子入江以免鱼虾噬其躯体，雄黄酒驱水兽，岁岁相传成为龙舟竞渡与食粽之典。</p>
+                            <div class="legend-poem-bar">
+                                <span class="poem-title-tag">《端午》</span>
+                                <span class="poem-line-mini">节分端午自谁言，万古传闻为屈原。</span>
+                                <span class="poem-author-mini">唐·文秀</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 卡片 5：七夕 -->
+                    <article class="legend-card" data-keywords="七夕 牛郎 织女 鹊桥 乞巧">
+                        <div class="legend-thumb">
+                            <img src="images/qixi.webp" alt="七夕典故配图">
+                            <span class="thumb-badge">七夕</span>
+                        </div>
+                        <div class="legend-body">
+                            <div class="legend-body-top">
+                                <h3>七夕 · 牛郎织女鹊桥相会</h3>
+                                <span class="legend-date-tag">农历七月初七</span>
+                            </div>
+                            <p class="legend-excerpt">天帝孙女织女与凡间牛郎相恋，被银河阻隔。每年七月初七，喜鹊搭桥，二人于桥上相会。民间少女遂于此夜对月穿针，乞求巧艺。</p>
+                            <div class="legend-poem-bar">
+                                <span class="poem-title-tag">《鹊桥仙》</span>
+                                <span class="poem-line-mini">两情若是久长时，又岂在朝朝暮暮。</span>
+                                <span class="poem-author-mini">宋·秦观</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 卡片 6：中秋 -->
+                    <article class="legend-card" data-keywords="中秋 嫦娥 奔月 后羿 广寒宫 苏轼">
+                        <div class="legend-thumb">
+                            <img src="images/zhqiu.webp" alt="中秋典故配图">
+                            <span class="thumb-badge">中秋</span>
+                        </div>
+                        <div class="legend-body">
+                            <div class="legend-body-top">
+                                <h3>中秋 · 嫦娥奔月与团圆</h3>
+                                <span class="legend-date-tag">农历八月十五</span>
+                            </div>
+                            <p class="legend-excerpt">相传后羿射日得长生药，其妻嫦娥误服后飞入月宫。后羿设案遥祭，百姓亦纷纷拜月祈福，因八月十五月最圆，遂成阖家团圆之节。</p>
+                            <div class="legend-poem-bar">
+                                <span class="poem-title-tag">《水调歌头》</span>
+                                <span class="poem-line-mini">但愿人长久，千里共婵娟。</span>
+                                <span class="poem-author-mini">宋·苏轼</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 卡片 7：重阳 -->
+                    <article class="legend-card" data-keywords="重阳 桓景 茱萸 登高 避灾 王维">
+                        <div class="legend-thumb">
+                            <img src="images/chyang.jpg" alt="重阳典故配图">
+                            <span class="thumb-badge">重阳</span>
+                        </div>
+                        <div class="legend-body">
+                            <div class="legend-body-top">
+                                <h3>重阳 · 桓景登高避瘟魔</h3>
+                                <span class="legend-date-tag">农历九月初九</span>
+                            </div>
+                            <p class="legend-excerpt">相传汝南桓景随费长房游学，师嘱其九月初九携全家登高、佩茱萸、饮菊花酒以避瘟灾。次日归家，见鸡犬皆暴死，世人遂相沿成俗。</p>
+                            <div class="legend-poem-bar">
+                                <span class="poem-title-tag">《九月九日忆山东兄弟》</span>
+                                <span class="poem-line-mini">遥知兄弟登高处，遍插茱萸少一人。</span>
+                                <span class="poem-author-mini">唐·王维</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <p id="legend-empty" class="empty-state" hidden>未找到相关典故，请换个关键词试试。</p>
+            </div>
+        </section>
+
+        <!-- 二、门神与驱邪传说（参考图2：深朱砂底 + 圆形徽章 + 左右交替） -->
+        <section class="door-gods-section">
+            <div class="container">
+
+                <!-- 顶部圆形“春节”徽章 -->
+                <div class="door-gods-header">
+                    <div class="circle-badge">
+                        <span class="circle-main">春</span>
+                        <span class="circle-sub">节</span>
+                    </div>
+                    <h2 class="door-section-title">门神与驱邪典故</h2>
+                    <p class="door-section-sub">红纸金字间，是岁月沉淀的祝福；门扉画像里，是守护家宅的祈愿。</p>
+                </div>
+
+                <div class="door-gods-list">
+
+                    <!-- 1. 秦琼与尉迟恭：左图右文 -->
+                    <article class="door-row">
+                        <div class="door-img-box">
+                            <img src="images/jr1.webp" alt="秦琼与尉迟恭门神形象">
+                        </div>
+                        <div class="door-text-box">
+                            <h3>秦琼与尉迟恭</h3>
+                            <p>相传唐太宗李世民杀人过多，所以常常有恶鬼向他索命，于是叫来爱将秦琼与尉迟恭为他守门，但秦琼与尉迟恭也要休息。最后唐太宗只好命人将二人画像贴于门上。于是民间为求平安，也将二人画像作为门神。
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 2. 张飞：左文右图 -->
+                    <article class="door-row reverse">
+                        <div class="door-img-box">
+                            <img src="images/duanwu.jpg" alt="门神张飞形象">
+                        </div>
+                        <div class="door-text-box">
+                            <h3>张飞</h3>
+                            <p>张飞是刘备的义勇军将领，也是义勇军中的佼佼者，他以勇猛善战而闻名，被封为车骑将军、领司隶校尉，封西乡侯。他的形象深入人心，是门神的代表之一。</p>
+                        </div>
+                    </article>
+
+                    <!-- 3. 钟馗：左图右文 -->
+                    <article class="door-row">
+                        <div class="door-img-box">
+                            <img src="images/jr7.webp" alt="钟馗捉鬼门神形象">
+                        </div>
+                        <div class="door-text-box">
+                            <h3>钟馗</h3>
+                            <p>钟馗是捉鬼门神，他原本是落榜的书生，因感念唐玄宗的知遇之恩，为其驱鬼挡灾，因而被视为门神。钟馗的形象具有正义感，捉鬼门神的形象可以保护人们免受恶势力的威胁，保护家庭平安。</p>
+                        </div>
+                    </article>
+
+                    <!-- 4. 神荼和郁垒：左文右图 -->
+                    <article class="door-row reverse">
+                        <div class="door-img-box">
+                            <img src="images/jr3.webp" alt="神荼和郁垒门神形象">
+                        </div>
+                        <div class="door-text-box">
+                            <h3>神荼和郁垒</h3>
+                            <p>据传在上古时期，二人的任务就是检阅百鬼，如果发现有想危害人间的恶鬼，就用芦苇做的绳子将恶鬼绑了喂老虎。所以民间就将神荼和郁垒作为守护神来看待。</p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- 底部标语与印章 -->
+                <div class="door-gods-footer">
+                    <p class="door-motto">春节传统习俗，文化传承不灭</p>
+                    <div class="seal-stamp door-seal" aria-hidden="true"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 页尾引导 -->
+        <section class="page-cta">
+            <div class="container">
+                <p>读罢千年典故，不妨去互动工坊留下你家的年味记忆。</p>
+                <a href="workshop.html" class="btn btn-primary">前往互动工坊</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚 footer（与其余页面完全统一，含考核要求信息） -->
+    <footer class="site-footer">
+        <div class="container footer-flex">
+
+            <!-- 左列：版权与制作信息 -->
+            <div class="footer-col">
+                <h3>节序千年</h3>
+                <p class="copyright">© 2026 节序千年 · 弘扬中国传统文化</p>
+                <div class="credits">
+                    <p>制作人员：呷绒卓玛</p>
+                    <p>班级：计算机科学与技术18班</p>
+                    <p>专业：计算机科学与技术</p>
+
+                    <p>指导教师：朱莉萍</p>
+                </div>
+            </div>
+
+            <!-- 中列：站内导航 -->
+            <div class="footer-col">
+                <h3>快速导航</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="festivals.html">节日与习俗</a></li>
+                    <li><a href="solar-terms.html">四时节气</a></li>
+                    <li><a href="legends.html">典故传说</a></li>
+                    <li><a href="workshop.html">互动与关于</a></li>
+                </ul>
+            </div>
+
+            <!-- 右列：联系方式 -->
+            <div class="footer-col">
+                <h3>联系方式</h3>
+                <p><a href="mailto:student@example.edu.cn" class="footer-contact">student@example.edu.cn</a></p>
+                <p><a href="tel:+8613800000000" class="footer-contact">+86 188******29</a></p>
+                <p class="footer-address">地址：四川省成都市金堂县成都文理学院</p>
+            </div>
+
+        </div>
+
+        <!-- 底部区域：回到顶部 -->
+        <div class="footer-bottom">
+            <a href="#top" class="back-to-top">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z" />
+                </svg>
+                回到顶部
+            </a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

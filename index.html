@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>节序千年 · 中国人的时间之美</title>
+  <meta name="description" content="弘扬中国传统文化，探索传统节日的科普与互动。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+
+  <!-- 无障碍跳转链接 -->
+  <a href="#main" class="skip-link">跳到正文</a>
+
+  <!-- 1. 页头 header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <h1 class="site-title">节序千年</h1>
+        <span class="site-subtitle">中国人的时间之美</span>
+      </div>
+
+      <button type="button" class="menu-toggle" aria-label="打开导航" aria-controls="main-nav" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <ul class="nav-list">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="festivals.html">节日与习俗</a></li>
+          <li><a href="solar-terms.html">四时节气</a></li>
+          <li><a href="legends.html">典故传说</a></li>
+          <li><a href="workshop.html">互动与关于</a></li>
+        </ul>
+      </nav>
+
+      <div class="audio-control">
+        <!-- 隐藏的音频文件，供 JS 控制 -->
+        <audio id="bg-audio" src="audio/钢琴轻音乐-舒缓清新-心中暖阳_爱给网_aigei_com.mp3" loop preload="none"></audio>
+        <!-- 音频开关按钮：内联 SVG 图标 -->
+        <button type="button" id="audio-toggle" class="audio-btn" aria-label="播放背景音乐" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path id="audio-icon-path"
+              d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. 首屏 hero -->
+    <!-- 2. 首屏 hero (左文章 + 中标题 + 右轮播) -->
+    <!-- 2. 首屏 Hero：画面停留 + 5 张卡片随滚动横移 + 左侧文字依次出现 -->
+    <section class="hero-scroll-wrapper" id="heroScrollWrapper">
+      <div class="hero-sticky-stage">
+        <div class="container hero-layout">
+
+          <!-- 左侧：文章（进入后依次出现，播完保持，只触发一次） -->
+          <div class="hero-left" id="heroLeftSteps">
+            <div class="hero-article">
+              <h3 class="hero-step">岁时记</h3>
+              <p class="hero-step">岁时节令，是农耕文明留给中国人的浪漫。春种夏长，秋收冬藏，我们在二十四节气的流转中感知天地呼吸。</p>
+              <p class="hero-step">在八大传统节日的更迭中，寄托着人间的悲欢离合与祈福期盼。</p>
+              <p class="hero-step">这不仅是一份岁月的时间表，更是一部流淌在血脉里的文化史诗。</p>
+            </div>
+          </div>
+
+          <!-- 中间：标题与按钮（保留原来的 ID，古琴按钮还能正常用） -->
+          <div class="hero-center">
+            <h2 class="hero-title">节序千年</h2>
+            <p class="hero-desc">节日，是中国人的时间刻度。</p>
+            <div class="hero-actions">
+              <a href="festivals.html" class="btn btn-primary">开始浏览</a>
+              <button type="button" class="btn btn-outline" id="hero-audio-btn">听一段古琴</button>
+            </div>
+          </div>
+
+          <!-- 右侧：5 张卡片随滚动横移 -->
+          <div class="hero-right">
+            <div class="hero-track-viewport">
+              <div class="hero-track" id="heroTrack">
+                <figure class="hero-card">
+                  <img src="images/guonian2.webp" alt="春节">
+                  <figcaption>春节 · 岁首迎新</figcaption>
+                </figure>
+                <figure class="hero-card">
+                  <img src="images/qq2.webp" alt="清明">
+                  <figcaption>清明 · 烟雨踏青</figcaption>
+                </figure>
+                <figure class="hero-card">
+                  <img src="images/dw3.webp" alt="端午">
+                  <figcaption>端午 · 艾粽飘香</figcaption>
+                </figure>
+                <figure class="hero-card">
+                  <img src="images/zhqiu3.jpg" alt="中秋">
+                  <figcaption>中秋 · 桂月团圆</figcaption>
+                </figure>
+                <figure class="hero-card">
+                  <img src="images/dd2.webp" alt="冬至">
+                  <figcaption>冬至 · 围炉数九</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="hero-mountain" aria-hidden="true"></div>
+      </div>
+    </section>
+
+
+    <!-- 3. 四时流转横轴（考查 flex 布局） -->
+    <section class="section-timeline">
+      <div class="container">
+        <h2 class="section-title">四时流转</h2>
+        <div class="timeline-axis">
+          <!-- 8个节点，连接线由 CSS 伪元素实现 -->
+          <div class="time-node">
+            <div class="node-dot"></div>
+            <span class="node-label">春分</span>
+            <div class="node-tooltip">3月20日前后</div>
+          </div>
+          <div class="time-node">
+            <div class="node-dot"></div>
+            <span class="node-label">清明</span>
+            <div class="node-tooltip">4月5日前后</div>
+          </div>
+          <div class="time-node">
+            <div class="node-dot"></div>
+            <span class="node-label">端午</span>
+            <div class="node-tooltip">农历五月初五</div>
+          </div>
+          <div class="time-node">
+            <div class="node-dot"></div>
+            <span class="node-label">立秋</span>
+            <div class="node-tooltip">8月7日前后</div>
+          </div>
+          <div class="time-node">
+            <div class="node-dot"></div>
+            <span class="node-label">中秋</span>
+            <div class="node-tooltip">农历八月十五</div>
+          </div>
+          <div class="time-node">
+            <div class="node-dot"></div>
+            <span class="node-label">重阳</span>
+            <div class="node-tooltip">农历九月初九</div>
+          </div>
+          <div class="time-node">
+            <div class="node-dot"></div>
+            <span class="node-label">冬至</span>
+            <div class="node-tooltip">12月22日前后</div>
+          </div>
+          <div class="time-node">
+            <div class="node-dot"></div>
+            <span class="node-label">除夕</span>
+            <div class="node-tooltip">农历腊月最后一天</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 八大传统节日卡片（考查 grid 布局） -->
+    <section class="section-festivals">
+      <div class="container">
+        <h2 class="section-title">八大传统节日</h2>
+        <div class="festival-grid">
+          <!-- 卡片 1 -->
+          <a href="festivals.html#spring-festival" class="fest-card">
+            <div class="card-img-wrap">
+              <img src="images/chun.jpg" alt="春节期间的红色灯笼与春联" loading="lazy">
+              <div class="card-overlay"><span>查看详情</span></div>
+            </div>
+            <div class="card-info">
+              <h3>春节</h3>
+              <p class="card-date">农历正月初一</p>
+              <p class="card-desc">岁首祈岁，辞旧迎新。</p>
+            </div>
+          </a>
+          <!-- 卡片 2 -->
+          <a href="festivals.html#lantern" class="fest-card">
+            <div class="card-img-wrap">
+              <img src="images/yuanxiao.webp" alt="元宵节的花灯与汤圆" loading="lazy">
+              <div class="card-overlay"><span>查看详情</span></div>
+            </div>
+            <div class="card-info">
+              <h3>元宵</h3>
+              <p class="card-date">农历正月十五</p>
+              <p class="card-desc">张灯结彩，月满人圆。</p>
+            </div>
+          </a>
+          <!-- 卡片 3 -->
+          <a href="festivals.html#qingming" class="fest-card">
+            <div class="card-img-wrap">
+              <img src="images/qm.webp" alt="清明时节的青山与柳树" loading="lazy">
+              <div class="card-overlay"><span>查看详情</span></div>
+            </div>
+            <div class="card-info">
+              <h3>清明</h3>
+              <p class="card-date">公历四月五日前后</p>
+              <p class="card-desc">扫墓祭祖，踏青插柳。</p>
+            </div>
+          </a>
+          <!-- 卡片 4 -->
+          <a href="festivals.html#dragon-boat" class="fest-card">
+            <div class="card-img-wrap">
+              <img src="images/duanwu.jpg" alt="端午节的龙舟与粽子" loading="lazy">
+              <div class="card-overlay"><span>查看详情</span></div>
+            </div>
+            <div class="card-info">
+              <h3>端午</h3>
+              <p class="card-date">农历五月初五</p>
+              <p class="card-desc">龙舟竞渡，挂艾食粽。</p>
+            </div>
+          </a>
+          <!-- 卡片 5 -->
+          <a href="festivals.html#qixi" class="fest-card">
+            <div class="card-img-wrap">
+              <img src="images/qixi.webp" alt="七夕节的鹊桥与星空" loading="lazy">
+              <div class="card-overlay"><span>查看详情</span></div>
+            </div>
+            <div class="card-info">
+              <h3>七夕</h3>
+              <p class="card-date">农历七月初七</p>
+              <p class="card-desc">穿针乞巧，星桥鹊驾。</p>
+            </div>
+          </a>
+          <!-- 卡片 6 -->
+          <a href="festivals.html#mid-autumn" class="fest-card">
+            <div class="card-img-wrap">
+              <img src="images/zhqiu.webp" alt="中秋节的圆月与月饼" loading="lazy">
+              <div class="card-overlay"><span>查看详情</span></div>
+            </div>
+            <div class="card-info">
+              <h3>中秋</h3>
+              <p class="card-date">农历八月十五</p>
+              <p class="card-desc">赏月拜月，燃灯品饼。</p>
+            </div>
+          </a>
+          <!-- 卡片 7 -->
+          <a href="festivals.html#double-ninth" class="fest-card">
+            <div class="card-img-wrap">
+              <img src="images/chyang.jpg" alt="重阳节的菊花与登高" loading="lazy">
+              <div class="card-overlay"><span>查看详情</span></div>
+            </div>
+            <div class="card-info">
+              <h3>重阳</h3>
+              <p class="card-date">农历九月初九</p>
+              <p class="card-desc">登高辞青，感恩敬老。</p>
+            </div>
+          </a>
+          <!-- 卡片 8 -->
+          <a href="festivals.html#winter-solstice" class="fest-card">
+            <div class="card-img-wrap">
+              <img src="images/dongzhi.webp" alt="冬至节的梅花与饺子" loading="lazy">
+              <div class="card-overlay"><span>查看详情</span></div>
+            </div>
+            <div class="card-info">
+              <h3>冬至</h3>
+              <p class="card-date">公历十二月廿一前后</p>
+              <p class="card-desc">祭祖贺冬，数九画梅。</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- 5. 今日一念（每日一诗） -->
+    <!-- 5. 今日一念（每日一诗） -->
+    <section class="section-daily-poem">
+      <div class="container poem-container">
+        <!-- 加入一个背景包裹层 -->
+        <div class="poem-paper">
+          <div class="poem-text-area">
+            <h2 class="visually-hidden">今日一念</h2>
+            <div id="daily-poem-content">
+              <p class="poem-line">春有百花秋有月，夏有凉风冬有雪。</p>
+              <cite class="poem-source">—— 宋·无门慧开</cite>
+            </div>
+          </div>
+          <!-- 朱红方章 -->
+          <div class="seal-stamp" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 footer（满足考核要求版） -->
+  <footer class="site-footer">
+    <div class="container footer-flex">
+
+      <!-- 左列：版权与制作信息 -->
+      <div class="footer-col">
+        <h3>节序千年</h3>
+        <p class="copyright">© 2026 节序千年 · 弘扬中国传统文化</p>
+        <div class="credits">
+          <p>制作人员：呷绒卓玛</p>
+          <p>班级：计算机科学与技术18班</p>
+          <p>专业：计算机科学与技术</p>
+          <p>指导教师：朱莉萍</p>
+        </div>
+      </div>
+
+      <!-- 中列：站内导航 -->
+      <div class="footer-col">
+        <h3>快速导航</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="festivals.html">节日与习俗</a></li>
+          <li><a href="solar-terms.html">四时节气</a></li>
+          <li><a href="legends.html">典故传说</a></li>
+          <li><a href="workshop.html">互动与关于</a></li>
+        </ul>
+      </div>
+
+      <!-- 右列：联系方式 -->
+      <div class="footer-col">
+        <h3>联系方式</h3>
+        <p><a href="mailto:student@example.edu.cn" class="footer-contact">student@example.edu.cn</a></p>
+        <p><a href="tel:+8613800000000" class="footer-contact">+86 188******29</a></p>
+        <p class="footer-address">地址：四川省成都市市金堂县成都文理学院</p>
+      </div>
+
+    </div>
+
+    <!-- 底部区域：回到顶部 -->
+    <div class="footer-bottom">
+      <a href="#top" class="back-to-top">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z" />
+        </svg>
+        回到顶部
+      </a>
+    </div>
+  </footer>
+
+  <!-- 引入全站脚本 -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>
